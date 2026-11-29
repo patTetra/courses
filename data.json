@@ -18,9 +18,9 @@
    "qty": "190 ml eau, 60 g beurre, 115 g farine, 3 œufs, 90 g fromage râpé",
    "list": "reveillon",
    "cat": "Apéritif",
-   "status": "achat",
-   "by": "",
-   "ts": 1795955575922
+   "status": "pris",
+   "by": "Patrick",
+   "ts": 1795955580056
   },
   {
    "id": "rv003",
