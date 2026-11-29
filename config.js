@@ -8,6 +8,8 @@ window.CONFIG = {
   branch: 'main',
   path: 'data.json',      // créé automatiquement à la première modification
 
+  theme: 'bleu',          // 'bleu' (style app de courses) ou 'noel' (vert & or)
+
   pollSeconds: 30,        // fréquence de rafraîchissement automatique
 
   // Sections de l'onglet Réveillon (ordre d'affichage)

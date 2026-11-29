@@ -644,6 +644,11 @@ document.addEventListener('input', function (e) {
 });
 
 /* ───────────── Démarrage ───────────── */
+document.body.classList.add('t-' + (C.theme || 'noel'));
+(function () {
+  var mt = document.querySelector('meta[name=theme-color]');
+  if (mt && C.theme === 'bleu') mt.setAttribute('content', '#ffffff');
+})();
 $('#title').textContent = C.titre || 'Courses';
 document.title = C.titre || 'Courses';
 setBadge(badge);
