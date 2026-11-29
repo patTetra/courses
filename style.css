@@ -146,3 +146,58 @@ textarea:focus{outline:2px solid var(--gold)}
 #toast.act{pointer-events:auto}
 #toast button{border:0;background:none;color:var(--gold);font-weight:700;margin-left:10px;padding:2px 4px;font-size:14px}
 .nav button{font-size:11px}
+
+/* ───── Thème « bleu » : look d'appli de courses (bleu / blanc, boutons ronds) ───── */
+body.t-bleu{--green:#0a5ec7;--gold:#e8452c;--bg:#fff;--card:#fff;--line:#e3e6ea;--ink:#1b1f23;--mut:#6a7380;
+  --s-achat:#e8452c;--s-pris:#1a9c55;--s-placard:#8a6d3b;--s-frigo:#0a5ec7;--s-congel:#25a4cf}
+.t-bleu .top{background:#fff;color:var(--green);border-bottom:1px solid #d8dce1}
+.t-bleu .top h1{font-size:24px;font-weight:800}
+.t-bleu .badge{background:#eef2f7;color:var(--green)}
+.t-bleu .badge.ok{background:#1a9c55;color:#fff}.t-bleu .badge.sync,.t-bleu .badge.wait{background:#e89a1d;color:#fff}
+.t-bleu .badge.off,.t-bleu .badge.auth{background:#c0392b;color:#fff}.t-bleu .badge.ro{background:#6a7380;color:#fff}
+.t-bleu .nav{border-top:1px solid #d8dce1}
+.t-bleu .nav button{color:var(--green);font-weight:500}
+.t-bleu .nav button.on{color:var(--gold);font-weight:700}
+.t-bleu .nav button.on::before{display:none}
+.t-bleu .nav i{background:var(--gold)}
+.t-bleu .sum{background:#f1f5fa;border:0;border-radius:16px}
+.t-bleu .bar{background:#dde5ef}
+.t-bleu .bar .r{background:var(--green)}
+.t-bleu .addf{border:0;background:#f1f5fa;border-radius:16px}
+.t-bleu .addf input,.t-bleu .addf select{border-color:#d3dae3}
+.t-bleu .addf button{border-radius:50%;width:48px;height:48px;background:var(--green)}
+.t-bleu .tools input{border-radius:99px;padding-left:16px}
+.t-bleu .edit{border-radius:99px;color:var(--green);border-color:var(--green)}
+.t-bleu .edit.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.t-bleu .flt button{border-color:var(--green);color:var(--green);background:#fff}
+.t-bleu .flt button.on{background:var(--green);color:#fff}
+.t-bleu .gh{color:var(--ink);font-size:21px;font-weight:800;text-transform:none;letter-spacing:0;padding:14px 2px 8px}
+.t-bleu .gh small{font-size:13px;font-weight:500}
+.t-bleu .row{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:#fff;border-left:5px solid var(--s-achat)}
+.t-bleu .row.s-pris{border-left-color:var(--s-pris)}
+.t-bleu .row.s-placard{border-left-color:var(--s-placard)}
+.t-bleu .row.s-frigo{border-left-color:var(--s-frigo)}
+.t-bleu .row.s-congel{border-left-color:var(--s-congel)}
+.t-bleu .nm{font-size:17px;font-weight:600}
+.t-bleu .chk::before{border-radius:50%;width:28px;height:28px;border-color:var(--green);border-width:2px;line-height:24px}
+.t-bleu .row.done .chk::before{background:var(--s-pris);border-color:var(--s-pris)}
+.t-bleu .pill{background:#e9edf2;color:var(--green)}
+.t-bleu .store button{border-radius:99px;border-color:var(--green);color:var(--green)}
+.t-bleu .del{background:#e9edf2;color:var(--green);border-radius:50%;width:44px;height:44px}
+.t-bleu .btn{border-radius:99px;background:var(--green)}
+.t-bleu .btn.sec{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.t-bleu .btn.red{background:#fff;color:#c0392b;border:1.5px solid #c0392b}
+.t-bleu .card{border:0;background:#f1f5fa;border-radius:16px}
+.t-bleu .card h3{color:var(--green)}
+.t-bleu .seg{background:#e9edf2;border-radius:99px}
+.t-bleu .seg button{border-radius:99px}
+.t-bleu .seg button.on{color:var(--green)}
+.t-bleu .back{border-radius:50%;color:var(--green)}
+.t-bleu .tag{background:#e6effb;color:var(--green)}
+.t-bleu .set{border:0;background:#f1f5fa;border-radius:16px}
+.t-bleu .stgrid button.on{background:#e6effb}
+.t-bleu .note{background:#f1f5fa}
+.t-bleu input:focus,.t-bleu select:focus,.t-bleu textarea:focus{outline-color:var(--green)}
+.t-bleu .pgh{color:var(--green)}
+.t-bleu .tl button{color:var(--green)}
+.t-bleu #toast button{color:#8cc0ff}
