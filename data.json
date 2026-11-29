@@ -632,9 +632,9 @@
    "name": "Brochettes tomate-mozzarella-basilic",
    "qty": "9",
    "note": "9 tomates cerises, 9 mini-mozzarellas (ou 1–2 boules), basilic, huile d’olive.\nAssembler sur piques ; assaisonner juste avant.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1795959513686
   },
   {
    "id": "mr006",
@@ -643,9 +643,9 @@
    "name": "Olives, noix et chips",
    "qty": "",
    "note": "",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1795959514328
   },
   {
    "id": "mr007",
