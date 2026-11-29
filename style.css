@@ -129,3 +129,20 @@ code{background:#f0ead9;border-radius:5px;padding:1px 5px;font-size:13px}
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;
   background:#22282a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* v2 : repas, édition, annuler */
+.tools{display:flex;gap:8px;margin-bottom:8px}
+.tools input{flex:1}
+.edit{flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;min-height:42px;font-weight:600;white-space:nowrap}
+.edit.on{background:var(--red);border-color:var(--red);color:#fff}
+.del{border:0;background:#fbe9ec;color:var(--red);border-radius:10px;width:44px;height:38px;margin-right:8px;font-size:18px}
+.seg{display:flex;background:#efe8d8;border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:10px 6px;font-weight:600;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--green);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 11px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--gold)}
+.note{white-space:pre-wrap;background:#f7f2e4;border-radius:12px;padding:11px 12px;font-size:14px;margin:8px 0}
+.mq{margin:0;color:var(--mut)}
+#toast.act{pointer-events:auto}
+#toast button{border:0;background:none;color:var(--gold);font-weight:700;margin-left:10px;padding:2px 4px;font-size:14px}
+.nav button{font-size:11px}

@@ -41,7 +41,7 @@ function mergeArr(a, b) {
   }
   return Array.from(m.values());
 }
-function mergeState(a, b) { return { v: 1, items: mergeArr(a.items, b.items), lists: mergeArr(a.lists, b.lists) }; }
+function mergeState(a, b) { return { v: 1, items: mergeArr(a.items, b.items), lists: mergeArr(a.lists, b.lists), meals: mergeArr(a.meals, b.meals) }; }
 
 function stable(o) {
   if (Array.isArray(o)) return '[' + o.map(stable).join(',') + ']';
@@ -53,13 +53,14 @@ function stable(o) {
 }
 function byId(a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
 function canon(s) {
-  return stable({ items: (s.items || []).slice().sort(byId), lists: (s.lists || []).slice().sort(byId) });
+  return stable({ items: (s.items || []).slice().sort(byId), lists: (s.lists || []).slice().sort(byId), meals: (s.meals || []).slice().sort(byId) });
 }
 
 var S;
 try { S = JSON.parse(lsGet(KEY.state)); } catch (e) { S = null; }
 S = (S && S.items) ? mergeState(S, SEED) : mergeState(SEED, { items: [], lists: [] });
 S.lists = S.lists || [];
+S.meals = S.meals || [];
 
 var token = lsGet(KEY.token) || '';
 var dirty = lsGet(KEY.dirty) === '1';
@@ -99,11 +100,11 @@ async function fetchRemote(conditional) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   var j = await r.json();
   var data = JSON.parse(b64dec(j.content || ''));
-  return { data: { items: data.items || [], lists: data.lists || [] }, sha: j.sha, etag: r.headers.get('ETag') };
+  return { data: { items: data.items || [], lists: data.lists || [], meals: data.meals || [] }, sha: j.sha, etag: r.headers.get('ETag') };
 }
 
 async function putRemote() {
-  var doc = JSON.stringify({ v: 1, items: S.items, lists: S.lists }, null, 1);
+  var doc = JSON.stringify({ v: 1, items: S.items, lists: S.lists, meals: S.meals }, null, 1);
   var body = { message: 'Mise à jour' + (myName() ? ' (' + myName() + ')' : ''), content: b64enc(doc), branch: C.branch };
   if (sha) body.sha = sha;
   var r = await fetch(API, { method: 'PUT', headers: hdr({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) });
@@ -167,6 +168,13 @@ function commit() { dirty = true; save(); setBadge('wait'); render(); schedule()
 function item(id) { return S.items.find(function (i) { return i.id === id && !i.del; }); }
 function listObj(id) { return S.lists.find(function (l) { return l.id === id && !l.del; }); }
 
+function meal(id) { return S.meals.find(function (m) { return m.id === id && !m.del; }); }
+function anyOf(arr, id) { return arr.find(function (x) { return x.id === id; }); }
+function toggleMeal(id) {
+  var m = meal(id); if (!m || !canEdit()) return;
+  m.done = !m.done; m.by = m.done ? myName() : ''; m.ts = Date.now();
+  commit();
+}
 function setStatus(id, st) {
   var it = item(id); if (!it || !canEdit()) return;
   it.status = st; it.by = st === 'achat' ? '' : myName(); it.ts = Date.now();
@@ -178,8 +186,8 @@ function toggle(id) {
 }
 
 /* ───────────── Vues ───────────── */
-var view = 'reveillon', openList = null, shown = '';
-var FILTER = { reveillon: 'tous', courses: 'tous' };
+var view = 'reveillon', openList = null, shown = '', mealSel = 'reveillon', editMode = false, lastDel = null;
+var FILTER = { reveillon: 'tous', courses: 'tous', repas: 'tous' };
 var lastCat = {};
 var q = '';
 var listsOf = {};
@@ -211,9 +219,10 @@ function rowHTML(it) {
   if (meta.length) h += '<span class="qt">' + meta.join(' · ') + '</span>';
   if (!done && listsOf[it.id]) listsOf[it.id].forEach(function (n) { h += '<span class="tag">📋 ' + esc(n) + '</span>'; });
   h += '</div>';
-  if (done) h += '<button class="pill" type="button" data-act="open" data-id="' + it.id + '">' + st[0] + ' ' + st[1] + '</button>';
+  if (editMode) h += '<button class="del" type="button" data-act="quickdel" data-k="item" data-id="' + it.id + '" aria-label="Supprimer">🗑</button>';
+  else if (done) h += '<button class="pill" type="button" data-act="open" data-id="' + it.id + '">' + st[0] + ' ' + st[1] + '</button>';
   else h += '<span></span>';
-  if (it.status === 'pris') {
+  if (it.status === 'pris' && !editMode) {
     h += '<div class="store"><span>Ranger :</span>';
     ['placard', 'frigo', 'congel'].forEach(function (k) {
       h += '<button type="button" data-act="setst" data-id="' + it.id + '" data-st="' + k + '">' + ST[k][0] + ' ' + ST[k][1] + '</button>';
@@ -269,9 +278,68 @@ function shellItems() {
       '<input name="n" placeholder="Ajouter un article…" required>' +
       '<div class="r2"><input name="q" placeholder="Qté"><select name="c">' + opts + '</select><button type="submit" aria-label="Ajouter">＋</button></div>' +
     '</form>' +
-    '<input id="q" type="search" placeholder="Rechercher…" value="' + esc(q) + '">' +
+    toolsHTML() +
     '<div id="flt" class="flt"></div>' +
     '<div id="items"></div>';
+}
+function toolsHTML() {
+  return '<div class="tools"><input id="q" type="search" placeholder="Rechercher…" value="' + esc(q) + '">' +
+    '<button type="button" id="editbtn" class="edit' + (editMode ? ' on' : '') + '" data-act="editmode">' + (editMode ? 'Terminé' : '🗑 Éditer') + '</button></div>';
+}
+
+/* Repas */
+function mealGroups(key, items) {
+  var out = ((C.mealGroups && C.mealGroups[key]) || []).slice();
+  items.forEach(function (m) { if (out.indexOf(m.cat) < 0) out.push(m.cat); });
+  return out;
+}
+function mealRowHTML(m) {
+  var done = !!m.done, meta = [];
+  if (m.qty) meta.push(esc(m.qty));
+  if (done && m.by) meta.push('fait par ' + esc(m.by));
+  var h = '<div class="row' + (done ? ' done s-pris' : '') + '" data-id="' + m.id + '">' +
+    '<button class="chk" type="button" data-act="mtoggle" data-id="' + m.id + '" aria-label="Fait"></button>' +
+    '<div class="txt" data-act="mopen" data-id="' + m.id + '"><span class="nm">' + esc(m.name) + '</span>' +
+    (meta.length ? '<span class="qt">' + meta.join(' · ') + '</span>' : '') + '</div>';
+  if (editMode) h += '<button class="del" type="button" data-act="quickdel" data-k="meal" data-id="' + m.id + '" aria-label="Supprimer">🗑</button>';
+  else if (m.note) h += '<button class="pill" type="button" data-act="mopen" data-id="' + m.id + '">📖 Recette</button>';
+  else h += '<span></span>';
+  return h + '</div>';
+}
+function renderMeals() {
+  var items = S.meals.filter(function (m) { return !m.del && m.meal === mealSel; }), f = FILTER.repas;
+  var n = items.length, d = items.filter(function (m) { return m.done; }).length, left = n - d;
+  $('#sum').innerHTML = '<div class="t"><b>' + left + ' à faire</b><span>' + d + ' faits · ' + n + ' au total</span></div>' +
+    '<div class="bar"><i class="p" style="width:' + (n ? d / n * 100 : 0) + '%"></i></div>';
+  $('#flt').innerHTML = [['tous', 'Tous', n], ['afaire', '⏳ À faire', left], ['fait', '✅ Fait', d]].map(function (x) {
+    return '<button type="button" data-act="filt" data-f="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + x[1] + '<em>' + x[2] + '</em></button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (b) { b.classList.toggle('on', b.dataset.m === mealSel); });
+  var shownM = items.filter(function (m) { return (f === 'tous' || (f === 'fait') === !!m.done) && matchQ(m); });
+  var html = '';
+  mealGroups(mealSel, items).forEach(function (c) {
+    var g = shownM.filter(function (m) { return m.cat === c; });
+    if (!g.length) return;
+    var l = g.filter(function (m) { return !m.done; }).length;
+    html += '<div class="grp"><div class="gh">' + esc(c) + '<small>' + l + ' à faire / ' + g.length + '</small></div>' + g.map(mealRowHTML).join('') + '</div>';
+  });
+  if (!html) html = '<div class="empty">' + (n ? 'Rien pour ce filtre.' : 'Aucun plat pour ce repas.<br>Ajoute-en un ci-dessus.') + '</div>';
+  $('#items').innerHTML = html;
+}
+function shellMeals() {
+  var groups = mealGroups(mealSel, []);
+  var opts = groups.map(function (c) {
+    return '<option' + ((lastCat['repas-' + mealSel] || groups[0]) === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+  }).join('');
+  $('#main').innerHTML =
+    '<div class="seg" id="seg"><button type="button" data-act="msel" data-m="reveillon">🎄 Réveillon</button>' +
+    '<button type="button" data-act="msel" data-m="lendemain">🌅 Lendemain</button></div>' +
+    '<div id="sum" class="sum"></div>' +
+    '<form id="addf" class="addf" autocomplete="off">' +
+      '<input name="n" placeholder="Ajouter un plat ou une tâche…" required>' +
+      '<div class="r2"><input name="q" placeholder="Qté"><select name="c">' + opts + '</select><button type="submit" aria-label="Ajouter">＋</button></div>' +
+    '</form>' + toolsHTML() +
+    '<div id="flt" class="flt"></div><div id="items"></div>';
 }
 
 /* Listes partagées */
@@ -343,6 +411,7 @@ function render() {
     b.classList.toggle('on', b.dataset.v === view);
   });
   if (view === 'listes') { renderListes(); shown = 'listes'; return; }
+  if (view === 'repas') { if (shown !== 'repas') { shellMeals(); shown = 'repas'; } renderMeals(); return; }
   if (view === 'reglages') { if (shown !== 'reglages') renderReglages(); shown = 'reglages'; return; }
   if (shown !== view) { shellItems(); shown = view; }
   renderItems();
@@ -357,9 +426,25 @@ function openModal(html, cls) {
 function closeModal() { var m = $('#modal'); m.classList.remove('on'); m.innerHTML = ''; }
 
 var toastT;
-function toast(msg) {
-  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2600);
+function toast(msg, action) {
+  var t = $('#toast');
+  t.innerHTML = esc(msg) + (action ? ' <button type="button" data-act="undo">' + esc(action) + '</button>' : '');
+  t.classList.toggle('act', !!action); t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, action ? 6000 : 2600);
+}
+
+function mealSheet(id) {
+  var m = meal(id); if (!m) return;
+  var opts = mealGroups(m.meal, [m]).map(function (c) { return '<option' + (c === m.cat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+  openModal('<h3>' + esc(m.name) + '</h3>' + (m.qty ? '<p class="mq">' + esc(m.qty) + '</p>' : '') +
+    (m.note ? '<div class="note">' + esc(m.note) + '</div>' : '') +
+    '<div class="btns"><button class="btn" type="button" data-act="mtoggle" data-id="' + id + '">' + (m.done ? '↩ Remettre à faire' : '✓ Marquer comme fait') + '</button></div>' +
+    '<label class="l" for="mn">Nom</label><input id="mn" value="' + esc(m.name) + '">' +
+    '<label class="l" for="mq">Quantité</label><input id="mq" value="' + esc(m.qty) + '">' +
+    '<label class="l" for="mc">Groupe</label><select id="mc">' + opts + '</select>' +
+    '<label class="l" for="mo">Recette / notes</label><textarea id="mo" rows="5">' + esc(m.note) + '</textarea>' +
+    '<div class="btns"><button class="btn" type="button" data-act="savemeal" data-id="' + id + '">Enregistrer</button>' +
+    '<button class="btn red" type="button" data-act="delmeal" data-id="' + id + '">Supprimer</button></div>');
 }
 
 function itemSheet(id) {
@@ -429,12 +514,41 @@ document.addEventListener('click', function (e) {
   if (a === 'closeov' && !(el.classList.contains('ov') ? e.target === el : true)) return;
 
   switch (a) {
-    case 'nav': view = el.dataset.v; openList = null; shown = ''; render(); window.scrollTo(0, 0); break;
+    case 'nav': view = el.dataset.v; openList = null; shown = ''; editMode = false; render(); window.scrollTo(0, 0); break;
     case 'badge': if (!token) { view = 'reglages'; shown = ''; render(); toast('Ajoute un jeton pour pouvoir modifier'); } else cycle(); break;
     case 'toggle': toggle(id); break;
+    case 'mtoggle': toggleMeal(id); closeModal(); break;
+    case 'mopen': mealSheet(id); break;
+    case 'msel': mealSel = el.dataset.m; shown = ''; render(); break;
+    case 'editmode':
+      editMode = !editMode; el.classList.toggle('on', editMode); el.textContent = editMode ? 'Terminé' : '🗑 Éditer';
+      render(); break;
+    case 'quickdel': {
+      if (!canEdit()) break;
+      var qo = anyOf(el.dataset.k === 'meal' ? S.meals : S.items, id); if (!qo || qo.del) break;
+      qo.del = true; qo.ts = Date.now(); lastDel = { k: el.dataset.k, id: id };
+      commit(); toast('« ' + qo.name + ' » supprimé', 'Annuler'); break;
+    }
+    case 'undo': {
+      if (!lastDel || !canEdit()) break;
+      var uo = anyOf(lastDel.k === 'meal' ? S.meals : S.items, lastDel.id);
+      if (uo) { uo.del = false; uo.ts = Date.now(); }
+      lastDel = null; $('#toast').classList.remove('on'); commit(); break;
+    }
+    case 'savemeal': {
+      var sm = meal(id); if (!sm || !canEdit()) break;
+      var mn = $('#mn').value.trim(); if (!mn) { toast('Le nom est vide'); break; }
+      sm.name = mn; sm.qty = $('#mq').value.trim(); sm.cat = $('#mc').value; sm.note = $('#mo').value.trim(); sm.ts = Date.now();
+      closeModal(); commit(); break;
+    }
+    case 'delmeal': {
+      var dm = meal(id); if (!dm || !canEdit()) break;
+      if (!confirm('Supprimer « ' + dm.name + ' » ?')) break;
+      dm.del = true; dm.ts = Date.now(); closeModal(); commit(); break;
+    }
     case 'open': itemSheet(id); break;
     case 'setst': setStatus(id, el.dataset.st); closeModal(); break;
-    case 'filt': FILTER[view] = el.dataset.f; renderItems(); break;
+    case 'filt': FILTER[view] = el.dataset.f; if (view === 'repas') renderMeals(); else renderItems(); break;
     case 'closeov': closeModal(); break;
     case 'saveitem': {
       var it = item(id); if (!it || !canEdit()) break;
@@ -504,6 +618,13 @@ document.addEventListener('submit', function (e) {
   e.preventDefault();
   if (!canEdit()) return;
   var f = e.target, nm = f.n.value.trim(); if (!nm) return;
+  if (view === 'repas') {
+    lastCat['repas-' + mealSel] = f.c.value;
+    S.meals.push({ id: 'm' + uid(), meal: mealSel, cat: f.c.value, name: nm, qty: f.q.value.trim(), note: '', done: false, by: '', ts: Date.now() });
+    f.n.value = ''; f.q.value = ''; commit();
+    var n1 = $('#addf input[name=n]'); if (n1) n1.focus();
+    return;
+  }
   lastCat[view] = f.c.value;
   S.items.push({ id: view.slice(0, 2) + uid(), name: nm, qty: f.q.value.trim(), list: view, cat: f.c.value, status: 'achat', by: '', ts: Date.now() });
   f.n.value = ''; f.q.value = '';
@@ -512,7 +633,7 @@ document.addEventListener('submit', function (e) {
 });
 
 document.addEventListener('input', function (e) {
-  if (e.target.id === 'q') { q = e.target.value; renderItems(); }
+  if (e.target.id === 'q') { q = e.target.value; if (view === 'repas') renderMeals(); else renderItems(); }
   if (e.target.id === 'ps') {
     var v = norm(e.target.value);
     Array.prototype.forEach.call(document.querySelectorAll('#plist .prow'), function (r) { r.style.display = r.dataset.s.indexOf(v) >= 0 ? '' : 'none'; });

@@ -13,6 +13,12 @@ window.CONFIG = {
   // Sections de l'onglet Réveillon (ordre d'affichage)
   sectionsReveillon: ['Apéritif', 'Entrées', 'Plat', 'Desserts', 'Épicerie & divers'],
 
+  // Groupes de l'onglet Repas (ordre d'affichage)
+  mealGroups: {
+    reveillon: ['Apéritif', 'Entrées', 'Plat', 'Desserts', 'Orga · 2 jours avant', 'Orga · La veille', 'Orga · Jour J'],
+    lendemain: ['Déjeuner', 'Dîner', 'Orga']
+  },
+
   // Rayons de l'onglet Courses (ordre d'affichage)
   rayons: [
     'Fruits & légumes',
