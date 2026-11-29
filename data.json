@@ -1,0 +1,556 @@
+{
+ "v": 1,
+ "items": [
+  {
+   "id": "rv001",
+   "name": "Mini-feuilletés",
+   "qty": "18 (ou 2 pâtes + 6 saucisses cocktail)",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv002",
+   "name": "Gougères",
+   "qty": "190 ml eau, 60 g beurre, 115 g farine, 3 œufs, 90 g fromage râpé",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "congel",
+   "by": "",
+   "ts": 1795947533138
+  },
+  {
+   "id": "rv003",
+   "name": "Petits toasts",
+   "qty": "9–12",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv004",
+   "name": "Saumon fumé (apéro)",
+   "qty": "120–150 g",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv005",
+   "name": "Fromage frais",
+   "qty": "80–100 g",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv006",
+   "name": "Avocats",
+   "qty": "2–3",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv007",
+   "name": "Crevettes décortiquées",
+   "qty": "250–300 g",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv008",
+   "name": "Citrons (apéro/saumon)",
+   "qty": "2",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv009",
+   "name": "Tomates cerises",
+   "qty": "9",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv010",
+   "name": "Mini-mozzarellas",
+   "qty": "9 (ou 1–2 boules)",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv011",
+   "name": "Basilic",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv012",
+   "name": "Olives",
+   "qty": "petit pot",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv013",
+   "name": "Noix / pistaches",
+   "qty": "petit sachet",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv014",
+   "name": "Chips",
+   "qty": "1 paquet",
+   "list": "reveillon",
+   "cat": "Apéritif",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv015",
+   "name": "Foie gras",
+   "qty": "400–450 g",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv016",
+   "name": "Pain brioché",
+   "qty": "1",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv017",
+   "name": "Chutney de figues ou confit d’oignons",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv018",
+   "name": "Saumon fumé (entrée)",
+   "qty": "400–450 g",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv019",
+   "name": "Blinis",
+   "qty": "18",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv020",
+   "name": "Crème fraîche épaisse",
+   "qty": "20 cl",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv021",
+   "name": "Aneth",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv022",
+   "name": "Charcuterie (jambon cru, rosette, chorizo)",
+   "qty": "250–300 g",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv023",
+   "name": "Cornichons",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Entrées",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv024",
+   "name": "Bœuf",
+   "qty": "1,8–2 kg",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv025",
+   "name": "Pâte feuilletée",
+   "qty": "2 rouleaux (3 si pièce large)",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv026",
+   "name": "Œuf (dorure)",
+   "qty": "1 (+1 si gougères)",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv027",
+   "name": "Moutarde (facultatif)",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv028",
+   "name": "Champignons (duxelles)",
+   "qty": "550–650 g",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv029",
+   "name": "Échalotes (duxelles)",
+   "qty": "2",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv030",
+   "name": "Persil",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv031",
+   "name": "Pommes duchesse",
+   "qty": "2–2,3 kg",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv032",
+   "name": "Champignons (sauce)",
+   "qty": "400–450 g",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv033",
+   "name": "Échalotes (sauce)",
+   "qty": "1–2",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv034",
+   "name": "Beurre",
+   "qty": "25 g",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv035",
+   "name": "Crème",
+   "qty": "30 cl",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv036",
+   "name": "Fond de veau / bouillon",
+   "qty": "15 cl",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv037",
+   "name": "Légumes (facultatif)",
+   "qty": "1–1,2 kg",
+   "list": "reveillon",
+   "cat": "Plat",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv038",
+   "name": "Bûche glacée",
+   "qty": "1 (6–8 parts)",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv039",
+   "name": "Mascarpone",
+   "qty": "250 g",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv040",
+   "name": "Crème liquide entière",
+   "qty": "30 cl",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv041",
+   "name": "Sucre",
+   "qty": "80–100 g",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv042",
+   "name": "Citrons (dessert)",
+   "qty": "1–2",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv043",
+   "name": "Lemon curd",
+   "qty": "150–200 g",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv044",
+   "name": "Biscuits à la cuillère",
+   "qty": "1 paquet (environ 24)",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv045",
+   "name": "Sucre pour sirop",
+   "qty": "40–50 g",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv046",
+   "name": "Décoration (facultatif)",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv047",
+   "name": "Café",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv048",
+   "name": "Chocolats / gourmandises",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Desserts",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv049",
+   "name": "Sel, poivre, muscade",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Épicerie & divers",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv050",
+   "name": "Huile d’olive",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Épicerie & divers",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv051",
+   "name": "Papier cuisson / film alimentaire",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Épicerie & divers",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv052",
+   "name": "Piques et petites verrines",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Épicerie & divers",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv053",
+   "name": "Serviettes",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Épicerie & divers",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv054",
+   "name": "Glaçons",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Épicerie & divers",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  },
+  {
+   "id": "rv055",
+   "name": "Boissons",
+   "qty": "",
+   "list": "reveillon",
+   "cat": "Épicerie & divers",
+   "status": "achat",
+   "by": "",
+   "ts": 0
+  }
+ ],
+ "lists": []
+}
