@@ -634,7 +634,8 @@
    "note": "9 tomates cerises, 9 mini-mozzarellas (ou 1–2 boules), basilic, huile d’olive.\nAssembler sur piques ; assaisonner juste avant.",
    "done": true,
    "by": "Patrick",
-   "ts": 1795959513686
+   "ts": 1795959515873,
+   "del": true
   },
   {
    "id": "mr006",
@@ -645,7 +646,8 @@
    "note": "",
    "done": true,
    "by": "Patrick",
-   "ts": 1795959514328
+   "ts": 1795959517865,
+   "del": true
   },
   {
    "id": "mr007",
