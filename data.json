@@ -90,7 +90,8 @@
    "cat": "Apéritif",
    "status": "achat",
    "by": "",
-   "ts": 0
+   "ts": 1795955524088,
+   "del": true
   },
   {
    "id": "rv010",
