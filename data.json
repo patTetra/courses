@@ -134,7 +134,8 @@
    "cat": "Apéritif",
    "status": "achat",
    "by": "",
-   "ts": 0
+   "ts": 1795955533488,
+   "del": true
   },
   {
    "id": "rv014",
@@ -144,7 +145,8 @@
    "cat": "Apéritif",
    "status": "achat",
    "by": "",
-   "ts": 0
+   "ts": 1795955534942,
+   "del": true
   },
   {
    "id": "rv015",
