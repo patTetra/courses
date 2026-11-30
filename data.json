@@ -624,9 +624,9 @@
    "qty": "500 g",
    "list": "courses",
    "cat": "Fruits & légumes",
-   "status": "achat",
-   "by": "",
-   "ts": 1796024088975
+   "status": "pris",
+   "by": "Patrick",
+   "ts": 1796025988069
   },
   {
    "id": "comx2ydfe5stee",
@@ -634,9 +634,9 @@
    "qty": "",
    "list": "courses",
    "cat": "Fruits & légumes",
-   "status": "achat",
-   "by": "",
-   "ts": 1796024092973
+   "status": "pris",
+   "by": "Patrick",
+   "ts": 1796025989003
   },
   {
    "id": "comx2ydp7xfwll",
@@ -654,9 +654,9 @@
    "qty": "",
    "list": "courses",
    "cat": "Fruits & légumes",
-   "status": "achat",
-   "by": "",
-   "ts": 1796024114840
+   "status": "pris",
+   "by": "Patrick",
+   "ts": 1796025990673
   }
  ],
  "lists": [],
