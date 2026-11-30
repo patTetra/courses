@@ -594,9 +594,9 @@
    "qty": "",
    "list": "courses",
    "cat": "Autre",
-   "status": "achat",
-   "by": "",
-   "ts": 1796018465314
+   "status": "pris",
+   "by": "Patrick",
+   "ts": 1796025993055
   },
   {
    "id": "comx2v10rksjsm",
@@ -604,9 +604,9 @@
    "qty": "",
    "list": "courses",
    "cat": "Autre",
-   "status": "achat",
-   "by": "",
-   "ts": 1796018475296
+   "status": "pris",
+   "by": "Patrick",
+   "ts": 1796025994214
   },
   {
    "id": "comx2v145cpb5d",
