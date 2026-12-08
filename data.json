@@ -504,9 +504,9 @@
    "qty": "",
    "list": "reveillon",
    "cat": "Épicerie & divers",
-   "status": "achat",
+   "status": "pris",
    "by": "",
-   "ts": 0
+   "ts": 1796733672267
   },
   {
    "id": "rv051",
@@ -544,9 +544,9 @@
    "qty": "",
    "list": "reveillon",
    "cat": "Épicerie & divers",
-   "status": "pris",
+   "status": "frigo",
    "by": "",
-   "ts": 1796733659418
+   "ts": 1796733668088
   },
   {
    "id": "rv055",
