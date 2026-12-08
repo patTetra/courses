@@ -184,9 +184,9 @@
    "qty": "400–450 g",
    "list": "reveillon",
    "cat": "Entrées",
-   "status": "achat",
+   "status": "pris",
    "by": "",
-   "ts": 0
+   "ts": 1796733612803
   },
   {
    "id": "rv019",
@@ -274,9 +274,9 @@
    "qty": "",
    "list": "reveillon",
    "cat": "Plat",
-   "status": "achat",
+   "status": "pris",
    "by": "",
-   "ts": 0
+   "ts": 1796733636055
   },
   {
    "id": "rv028",
