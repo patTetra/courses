@@ -879,9 +879,9 @@
    "name": "Préparer la bûche citron",
    "qty": "",
    "note": "",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798017063246
   },
   {
    "id": "mr021",
@@ -890,9 +890,9 @@
    "name": "Préparer les duxelles et la sauce",
    "qty": "",
    "note": "",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798017063988
   },
   {
    "id": "mr022",
