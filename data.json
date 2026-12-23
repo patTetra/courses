@@ -824,9 +824,9 @@
    "name": "Bûche glacée chocolat-vanille ou praliné",
    "qty": "6–8 parts",
    "note": "Une bûche 6–8 parts, chocolat-vanille, praliné ou fruits rouges. Garder au congélateur et sortir selon les instructions du fabricant juste avant le dessert.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798017036976
   },
   {
    "id": "mr016",
