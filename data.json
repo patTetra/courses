@@ -701,9 +701,9 @@
    "name": "Verrines avocat-crevettes",
    "qty": "9",
    "note": "2–3 avocats, 250–300 g crevettes, citron, 3 c. à soupe de fromage frais, sel/poivre, ciboulette.\nÉcraser l’avocat avec citron et fromage frais ; répartir, ajouter les crevettes et les herbes. Préparer le jour même et garder au frais.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798101558619
   },
   {
    "id": "mr005",
