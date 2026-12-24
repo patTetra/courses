@@ -747,9 +747,9 @@
    "name": "Saumon fumé, blinis, crème citronnée et aneth",
    "qty": "400–450 g saumon · 18 blinis",
    "note": "Saumon fumé 400–450 g, 18 blinis, citron, crème fraîche épaisse et aneth. Présenter sur plat et garder au frais.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798101751009
   },
   {
    "id": "mr009",
