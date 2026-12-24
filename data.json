@@ -912,9 +912,9 @@
    "name": "Monter les verrines et les toasts",
    "qty": "",
    "note": "",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798109001932
   },
   {
    "id": "mr024",
