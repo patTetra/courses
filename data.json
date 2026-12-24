@@ -758,9 +758,9 @@
    "name": "Petit plateau de charcuterie à partager",
    "qty": "250–300 g",
    "note": "Jambon cru, rosette/saucisson, chorizo, cornichons et olives. Présenter en petit plateau pour 3–4 personnes.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798101580119
   },
   {
    "id": "mr010",
