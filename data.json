@@ -736,9 +736,9 @@
    "name": "Foie gras sur pain brioché, chutney de figues",
    "qty": "400–450 g",
    "note": "Foie gras 400–450 g, pain brioché toasté et chutney/confit d’oignons. Présenter sur plat et garder au frais.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798184444621
   },
   {
    "id": "mr008",
