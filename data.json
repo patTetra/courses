@@ -769,9 +769,9 @@
    "name": "Rôti de bœuf en croûte",
    "qty": "1,8–2 kg",
    "note": "1,8–2 kg de bœuf (filet ou pièce adaptée), 2 rouleaux de pâte feuilletée (3 si pièce large), 1 œuf, moutarde facultative.\nVersion Wellington : 550–650 g champignons, 2 échalotes, beurre, persil.\nSaisir la viande, refroidir. Cuire champignons/échalotes jusqu’à évaporation complète, refroidir. Envelopper viande et duxelles dans la pâte, souder, dorer. Cuire four préchauffé à 200 °C, durée selon diamètre et cuisson ; thermomètre à cœur recommandé. Reposer 10–15 min avant découpe.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798184448229
   },
   {
    "id": "mr011",
@@ -780,9 +780,9 @@
    "name": "Pommes duchesse",
    "qty": "2–2,3 kg",
    "note": "Version pratique : surgelées, suivre le paquet et cuire au dernier moment sur plaques sans les serrer.\nMaison : purée, beurre, jaunes d’œufs, sel, muscade ; pocher puis dorer.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798184448949
   },
   {
    "id": "mr012",
