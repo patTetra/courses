@@ -802,9 +802,9 @@
    "name": "Légumes (facultatif)",
    "qty": "1–1,2 kg",
    "note": "",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798184450145
   },
   {
    "id": "mr014",
@@ -813,9 +813,9 @@
    "name": "Bûche tiramisu au citron",
    "qty": "8–10 parts",
    "note": "250 g mascarpone, 30 cl crème entière, 80–100 g sucre, 1–2 citrons, 150–200 g lemon curd, 24 biscuits à la cuillère, sirop (15 cl eau, 40–50 g sucre, citron).\nFaire le sirop et refroidir. Fouetter mascarpone/sucre/zestes ; incorporer la crème montée. Imbiber rapidement les biscuits. Monter biscuits-crème-lemon curd en couches, finir par des biscuits. Réfrigérer au moins 6 h, idéalement une nuit. Décorer au démoulage.",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798184453377
   },
   {
    "id": "mr015",
@@ -835,9 +835,9 @@
    "name": "Café et chocolats",
    "qty": "",
    "note": "",
-   "done": false,
-   "by": "",
-   "ts": 0
+   "done": true,
+   "by": "Patrick",
+   "ts": 1798184454305
   },
   {
    "id": "mr017",
